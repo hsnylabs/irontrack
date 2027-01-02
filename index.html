@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=54" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=54" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=54" />
-  <link rel="stylesheet" href="style.css?v=54" />
+  <link rel="manifest" href="manifest.json?v=55" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=55" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=55" />
+  <link rel="stylesheet" href="style.css?v=55" />
 
   <style>
     :root {
@@ -99,6 +99,102 @@
       animation: modalPopIn 0.28s ease forwards;
     }
     .noti-toast.hidden { display: none !important; }
+
+    /* === REST TIMER BAR === */
+    .rest-timer-bar {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom) + 66px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 412px;
+      background: rgba(20, 26, 38, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(59, 130, 246, 0.65);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      border-radius: 14px;
+      padding: 10px 12px;
+      z-index: 940;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: modalPopIn 0.25s ease forwards;
+    }
+    .rest-timer-bar.hidden { display: none !important; }
+    .rt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rt-display {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #60a5fa;
+      letter-spacing: 0.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rt-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rt-btn {
+      background: #1f2937;
+      color: #f4f4f5;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rt-btn:active { opacity: 0.8; }
+    .rt-btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .rt-btn-danger { background: rgba(220, 38, 38, 0.2); border-color: rgba(239, 68, 68, 0.5); color: #f87171; }
+    .rt-presets {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .rt-custom-input {
+      width: 58px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      background: #111827;
+      color: #fff;
+      font-size: 0.72rem;
+      text-align: center;
+    }
+
+    /* === LAST TIME HINT === */
+    .last-time-hint {
+      font-size: 0.74rem;
+      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-top: 4px;
+    }
+    .last-time-hint.hidden { display: none !important; }
+
+    /* === DELETE SINGLE WORKOUT BUTTON === */
+    .del-row-btn {
+      background: transparent;
+      border: none;
+      color: rgba(248, 113, 113, 0.75);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      margin-left: 6px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .del-row-btn:hover, .del-row-btn:active { color: #ef4444; }
 
     /* Avatar & Profile Picture */
     .avatar-circle {
@@ -353,7 +449,7 @@
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
     <div class="welcome-box flash-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=54" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=55" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Optional Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -471,7 +567,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 12h11"/></svg>
             <span>Workout</span>
           </div>
-          Pick your training split and log exercises, weight, sets, and reps.
+          Pick your training split, log exercises, see your <em>Last Time</em> record, and use the auto <em>Rest Timer</em>.
         </div>
         <div class="guide-item">
           <div class="guide-item-head">
@@ -485,7 +581,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
             <span>History</span>
           </div>
-          Review your Personal Records (PR) and complete workout logs grouped by day.
+          Review your Personal Records (PR) and complete workout logs grouped by day (tap × to delete an entry).
         </div>
         <div class="guide-item">
           <div class="guide-item-head">
@@ -620,6 +716,9 @@
           <p class="subtitle" id="welcomeText">Welcome back</p>
         </div>
         <div class="topbar-actions">
+          <button type="button" class="icon-btn" onclick="openRestTimer()" aria-label="Rest timer" title="Rest Timer">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+          </button>
           <button type="button" id="notiBtn" class="icon-btn" onclick="switchTab('tab-friends')" aria-label="Friend requests">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             <span id="notiBadge" class="noti-badge hidden">0</span>
@@ -848,7 +947,8 @@
             </div>
             <div class="field">
               <label for="customExercise">Or Type Custom Exercise (if not listed)</label>
-              <input type="text" id="customExercise" placeholder="Type any exercise name..." />
+              <input type="text" id="customExercise" oninput="updateLastTimeHint()" placeholder="Type any exercise name..." />
+              <div id="lastTimeHint" class="last-time-hint hidden"></div>
             </div>
             <div class="field-row">
               <div class="field">
@@ -1067,6 +1167,30 @@
       <p class="quote-text">"One day or day one."</p>
     </div>
 
+    <!-- FLOATING REST TIMER -->
+    <div id="restTimerBar" class="rest-timer-bar hidden">
+      <div class="rt-top">
+        <div>
+          <small style="display:block; font-size:0.65rem; color:#9ca3af; text-transform:uppercase; letter-spacing:0.6px;">Rest Timer</small>
+          <span id="rtDisplay" class="rt-display">01:30</span>
+        </div>
+        <div class="rt-controls">
+          <button type="button" class="rt-btn" onclick="adjustRestTimer(-15)">-15s</button>
+          <button type="button" class="rt-btn" onclick="adjustRestTimer(15)">+15s</button>
+          <button type="button" id="rtPauseBtn" class="rt-btn rt-btn-primary" onclick="togglePauseRestTimer()">Pause</button>
+          <button type="button" class="rt-btn rt-btn-danger" onclick="closeRestTimer()">Skip</button>
+        </div>
+      </div>
+      <div class="rt-presets">
+        <button type="button" class="rt-btn" onclick="startRestTimer(60)">60s</button>
+        <button type="button" class="rt-btn" onclick="startRestTimer(90)">90s</button>
+        <button type="button" class="rt-btn" onclick="startRestTimer(120)">120s</button>
+        <button type="button" class="rt-btn" onclick="startRestTimer(180)">180s</button>
+        <input type="number" id="rtCustomSec" class="rt-custom-input" min="5" max="900" placeholder="Sec" />
+        <button type="button" class="rt-btn rt-btn-primary" onclick="startCustomRestTimer()">Set</button>
+      </div>
+    </div>
+
     <!-- BOTTOM NAVIGATION: 6 TABS -->
     <nav class="tab-bar tab-bar-6">
       <button type="button" class="tab-btn active" data-tab="tab-home" onclick="switchTab('tab-home')">
@@ -1177,6 +1301,7 @@
 
     function confirmLogout() {
       closeLogoutModal();
+      closeRestTimer();
       if (window.handleCloudLogout) window.handleCloudLogout();
       localStorage.removeItem(SESSION_KEY);
       currentUser = null;
@@ -1441,9 +1566,13 @@
       ((EXERCISE_DB[muscle] && EXERCISE_DB[muscle][sub]) || []).forEach(function(ex) {
         var opt = document.createElement("option"); opt.value = ex; opt.textContent = ex; exSelect.appendChild(opt);
       });
+      updateLastTimeHint();
     }
 
-    function syncCustomExercise() { document.getElementById("customExercise").value = ""; }
+    function syncCustomExercise() {
+      document.getElementById("customExercise").value = "";
+      updateLastTimeHint();
+    }
 
     function saveSplitChange() {
       if (!currentUser) return;
@@ -1520,14 +1649,27 @@
       document.getElementById("sets").value = "";
       document.getElementById("reps").value = "";
       renderAll();
+      updateLastTimeHint();
+      startRestTimer(restDefaultSec);
       if (window.syncMyProfileToCloud) window.syncMyProfileToCloud();
       return false;
+    }
+
+    function deleteSingleWorkout(ts) {
+      if (!currentUser || !confirm("Delete this workout entry?")) return;
+      var key = WORKOUTS_PREFIX + currentUser.username;
+      var list = readJSONSafe(key, []).filter(function(w) { return w.ts !== ts; });
+      writeJSONSafe(key, list);
+      renderAll();
+      updateLastTimeHint();
+      if (window.syncMyProfileToCloud) window.syncMyProfileToCloud();
     }
 
     function handleClearHistory() {
       if (!currentUser || !confirm("Clear all workout history?")) return;
       writeJSONSafe(WORKOUTS_PREFIX + currentUser.username, []);
       renderAll();
+      updateLastTimeHint();
       if (window.syncMyProfileToCloud) window.syncMyProfileToCloud();
     }
 
@@ -1611,7 +1753,7 @@
         details.className = "day-group";
         if (idx === 0) details.open = true;
         var rows = items.map(function(w) {
-          return '<div class="day-row"><span class="day-time">' + (w.time || "--") + '</span><div class="day-info"><strong>' + w.exercise + '</strong><small>' + w.muscle + '</small></div><span class="pill">' + w.sets + 'x' + w.reps + ' @ ' + w.weight + 'kg</span></div>';
+          return '<div class="day-row"><span class="day-time">' + (w.time || "--") + '</span><div class="day-info"><strong>' + w.exercise + '</strong><small>' + w.muscle + '</small></div><span class="pill">' + w.sets + 'x' + w.reps + ' @ ' + w.weight + 'kg</span><button type="button" class="del-row-btn" onclick="deleteSingleWorkout(' + w.ts + ')" title="Delete">×</button></div>';
         }).join("");
         details.innerHTML = '<summary class="day-summary"><div><strong>' + label + '</strong><small>' + items.length + ' Exercises • ' + daySets + ' Sets • ' + Math.round(dayVol).toLocaleString() + ' kg</small></div><span class="day-chevron">▾</span></summary><div class="day-body">' + rows + '</div>';
         wList.appendChild(details);
@@ -1631,6 +1773,109 @@
         li.innerHTML = '<div><strong>' + p.exercise + '</strong><small>' + p.date + '</small></div><span class="pill">' + p.weight + ' kg</span>';
         prList.appendChild(li);
       });
+    }
+
+    // === REST TIMER LOGIC ===
+    var restTimerInterval = null;
+    var restTimeLeft = 90;
+    var restDefaultSec = Number(localStorage.getItem("irontrack_rest_default") || 90);
+    var restTimerPaused = false;
+
+    function formatTimer(sec) {
+      var s = Math.max(0, Math.floor(sec));
+      var m = Math.floor(s / 60);
+      var r = s % 60;
+      return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+    }
+
+    function playTimerBeep() {
+      try {
+        var ctx = new (window.AudioContext || window.webkitAudioContext)();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    }
+
+    function openRestTimer() {
+      startRestTimer(restDefaultSec);
+    }
+
+    function startRestTimer(seconds) {
+      clearInterval(restTimerInterval);
+      restDefaultSec = Math.max(5, Number(seconds) || 90);
+      localStorage.setItem("irontrack_rest_default", restDefaultSec);
+      restTimeLeft = restDefaultSec;
+      restTimerPaused = false;
+      var bar = document.getElementById("restTimerBar");
+      var btn = document.getElementById("rtPauseBtn");
+      if (bar) bar.classList.remove("hidden");
+      if (btn) btn.textContent = "Pause";
+      document.getElementById("rtDisplay").textContent = formatTimer(restTimeLeft);
+
+      restTimerInterval = setInterval(function() {
+        if (restTimerPaused) return;
+        restTimeLeft--;
+        document.getElementById("rtDisplay").textContent = formatTimer(restTimeLeft);
+        if (restTimeLeft <= 0) {
+          clearInterval(restTimerInterval);
+          playTimerBeep();
+          showInAppToast("Rest Complete!", "Time for your next set.");
+          document.getElementById("rtDisplay").textContent = "GO!";
+          setTimeout(closeRestTimer, 2200);
+        }
+      }, 1000);
+    }
+
+    function startCustomRestTimer() {
+      var val = Number(document.getElementById("rtCustomSec").value);
+      if (val >= 5 && val <= 900) {
+        startRestTimer(val);
+        document.getElementById("rtCustomSec").value = "";
+      }
+    }
+
+    function adjustRestTimer(delta) {
+      restTimeLeft = Math.max(0, restTimeLeft + delta);
+      document.getElementById("rtDisplay").textContent = formatTimer(restTimeLeft);
+    }
+
+    function togglePauseRestTimer() {
+      restTimerPaused = !restTimerPaused;
+      document.getElementById("rtPauseBtn").textContent = restTimerPaused ? "Resume" : "Pause";
+    }
+
+    function closeRestTimer() {
+      clearInterval(restTimerInterval);
+      var bar = document.getElementById("restTimerBar");
+      if (bar) bar.classList.add("hidden");
+    }
+
+    // === LAST TIME HINT LOGIC ===
+    function updateLastTimeHint() {
+      var hint = document.getElementById("lastTimeHint");
+      if (!hint || !currentUser) return;
+      var custom = document.getElementById("customExercise").value.trim();
+      var ex = custom || document.getElementById("exerciseSelect").value;
+      if (!ex) { hint.classList.add("hidden"); return; }
+
+      var list = readJSONSafe(WORKOUTS_PREFIX + currentUser.username, []);
+      var found = list.find(function(w) {
+        return (w.exercise || "").toLowerCase() === ex.toLowerCase();
+      });
+      if (found) {
+        hint.innerHTML = 'Last time: <strong>' + found.weight + ' kg × ' + found.reps + ' reps</strong> (' + found.sets + ' sets • ' + found.date + ')';
+        hint.classList.remove("hidden");
+      } else {
+        hint.classList.add("hidden");
+      }
     }
 
     function openApp() {
@@ -1716,9 +1961,7 @@
           const newUser = {
             uid, email, username, age, gender, height, weight, friendId, photo: ""
           };
-          // Save uid -> friendId map
           await setDoc(doc(db, "authUsers", uid), { friendId, email, username });
-          // Save full user profile in users/{friendId}
           await setDoc(doc(db, "users", friendId), {
             uid, friendId, username, email, age, gender, height, weight,
             photo: "", split: "PPL", gymDays: 0, progress: 0, hits: 0, volume: 0,
@@ -1824,7 +2067,6 @@
       };
       writeJSONSafe(SESSION_KEY, currentUser);
 
-      // Sync cloud workouts -> localStorage so all charts & PRs match across browser & Home Screen
       if (Array.isArray(d.allWorkouts)) {
         writeJSONSafe(WORKOUTS_PREFIX + currentUser.username, d.allWorkouts);
       }
@@ -1834,7 +2076,6 @@
       openApp();
     }
 
-    // Auto-restore session when app opens in browser OR Home Screen
     onAuthStateChanged(auth, async (fbUser) => {
       if (fbUser && !currentUser) {
         await loadUserFromCloud(fbUser);
@@ -2016,7 +2257,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
-        navigator.serviceWorker.register("sw.js?v=54").catch(function(err) {
+        navigator.serviceWorker.register("sw.js?v=55").catch(function(err) {
           console.log("SW register failed:", err);
         });
       });
