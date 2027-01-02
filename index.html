@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=53" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=53" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=53" />
-  <link rel="stylesheet" href="style.css?v=53" />
+  <link rel="manifest" href="manifest.json?v=54" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=54" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=54" />
+  <link rel="stylesheet" href="style.css?v=54" />
 
   <style>
     :root {
@@ -52,7 +52,6 @@
       background: transparent !important;
     }
 
-    /* Topbar: Safe-area top so it NEVER overlaps status bar / Dynamic Island */
     .topbar {
       padding: calc(env(safe-area-inset-top) + 14px) 4px 12px !important;
       background: transparent !important;
@@ -116,12 +115,7 @@
       color: #fff !important;
       font-weight: 700 !important;
     }
-    .avatar-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .avatar-sm {
       width: 34px !important;
       height: 34px !important;
@@ -165,7 +159,6 @@
     }
     .prof-avatar-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Stats grid (4 items on Home) */
     .stats-grid { gap: 8px !important; margin-bottom: 10px !important; }
     .stats-grid-4 {
       display: grid !important;
@@ -181,7 +174,6 @@
     .stat-card strong { font-size: 0.98rem !important; }
     .science-note { font-size: 0.74rem !important; margin-top: 8px !important; line-height: 1.4 !important; }
 
-    /* === WEEKLY MUSCLE MAP (LARGE 410px) === */
     .body-map-wrap {
       padding: 8px 0 6px !important;
       display: flex !important;
@@ -201,7 +193,6 @@
     .map-legend { margin-top: 8px !important; margin-bottom: 8px !important; font-size: 0.74rem !important; gap: 12px !important; }
     .inspect-box { padding: 9px 12px !important; font-size: 0.78rem !important; border-radius: 10px !important; border: 1px solid rgba(59, 130, 246, 0.25) !important; }
 
-    /* Forms & Lists */
     .form-grid { gap: 9px !important; }
     .field label { font-size: 0.75rem !important; margin-bottom: 3px !important; }
     .field input, .field select { padding: 9px 10px !important; font-size: 0.85rem !important; border-radius: 10px !important; }
@@ -210,7 +201,6 @@
     .day-summary { padding: 9px 12px !important; font-size: 0.82rem !important; }
     .day-row { padding: 7px 12px !important; font-size: 0.8rem !important; }
 
-    /* About blocks */
     .about-block {
       background: var(--bg-surface) !important;
       backdrop-filter: blur(8px);
@@ -238,37 +228,16 @@
     }
     .quote-text { margin: 10px 0 8px !important; font-size: 0.76rem !important; color: #9ca3af !important; text-align: center !important; }
 
-    /* === CUSTOM ANIMATED SVG BADGES & LIGHTNING EFFECTS === */
     @keyframes svgEnergyPulse {
-      0%, 100% {
-        transform: scale(1);
-        filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.55));
-      }
-      25% {
-        transform: scale(1.1) rotate(-3deg);
-        filter: drop-shadow(0 0 18px rgba(96, 165, 250, 0.95));
-      }
-      50% {
-        transform: scale(0.97) rotate(2deg);
-        filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.7));
-      }
-      75% {
-        transform: scale(1.08) rotate(-2deg);
-        filter: drop-shadow(0 0 22px rgba(147, 197, 253, 1));
-      }
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.55)); }
+      25% { transform: scale(1.1) rotate(-3deg); filter: drop-shadow(0 0 18px rgba(96, 165, 250, 0.95)); }
+      50% { transform: scale(0.97) rotate(2deg); filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.7)); }
+      75% { transform: scale(1.08) rotate(-2deg); filter: drop-shadow(0 0 22px rgba(147, 197, 253, 1)); }
     }
-
     @keyframes logoutRedPulse {
-      0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45), inset 0 0 12px rgba(220, 38, 38, 0.25);
-      }
-      50% {
-        transform: scale(1.07);
-        box-shadow: 0 0 24px 6px rgba(239, 68, 68, 0.35), inset 0 0 18px rgba(239, 68, 68, 0.45);
-      }
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45), inset 0 0 12px rgba(220, 38, 38, 0.25); }
+      50% { transform: scale(1.07); box-shadow: 0 0 24px 6px rgba(239, 68, 68, 0.35), inset 0 0 18px rgba(239, 68, 68, 0.45); }
     }
-
     @keyframes boltFlicker {
       0%, 100% { opacity: 1; }
       15% { opacity: 0.35; }
@@ -277,128 +246,69 @@
       60% { opacity: 0.2; }
       65% { opacity: 1; }
     }
-
     @keyframes borderFlash {
       0%, 100% { border-color: rgba(59,130,246,0.45); box-shadow: 0 0 14px rgba(37,99,235,0.2); }
       50% { border-color: rgba(96,165,250,0.95); box-shadow: 0 0 28px rgba(59,130,246,0.45); }
     }
-
     @keyframes modalPopIn {
       0% { opacity: 0; transform: scale(0.86) translateY(16px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .icon-badge-blue {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 12px;
-      border-radius: 16px;
-      background: rgba(37, 99, 235, 0.14);
-      border: 1px solid rgba(96, 165, 250, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #60a5fa;
+      width: 58px; height: 58px; margin: 0 auto 12px; border-radius: 16px;
+      background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(96, 165, 250, 0.5);
+      display: flex; align-items: center; justify-content: center; color: #60a5fa;
       animation: svgEnergyPulse 1.8s infinite ease-in-out;
     }
-
     .icon-badge-sm {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(37, 99, 235, 0.16);
-      border: 1px solid rgba(96, 165, 250, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #60a5fa;
-      flex-shrink: 0;
-      animation: svgEnergyPulse 2s infinite ease-in-out;
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(37, 99, 235, 0.16); border: 1px solid rgba(96, 165, 250, 0.5);
+      display: flex; align-items: center; justify-content: center; color: #60a5fa;
+      flex-shrink: 0; animation: svgEnergyPulse 2s infinite ease-in-out;
     }
-
     .icon-badge-red {
-      width: 62px;
-      height: 62px;
-      margin: 0 auto 14px;
-      border-radius: 18px;
-      background: rgba(220, 38, 38, 0.14);
-      border: 1.5px solid rgba(239, 68, 68, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #f87171;
+      width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 18px;
+      background: rgba(220, 38, 38, 0.14); border: 1.5px solid rgba(239, 68, 68, 0.65);
+      display: flex; align-items: center; justify-content: center; color: #f87171;
       animation: logoutRedPulse 1.6s infinite ease-in-out;
     }
-
-    .bolt-flicker {
-      animation: boltFlicker 1.9s infinite;
-    }
-
+    .bolt-flicker { animation: boltFlicker 1.9s infinite; }
     .flash-box {
       animation: modalPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards, borderFlash 2.2s infinite ease-in-out !important;
       border: 1.5px solid rgba(59,130,246,0.65) !important;
     }
 
     .guide-list {
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 12px 0 16px;
-      max-height: 46vh;
-      overflow-y: auto;
-      padding-right: 2px;
+      text-align: left; display: flex; flex-direction: column; gap: 8px;
+      margin: 12px 0 16px; max-height: 46vh; overflow-y: auto; padding-right: 2px;
     }
     .guide-item {
-      background: #1c2028;
-      border: 1px solid rgba(59,130,246,0.25);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 0.78rem;
-      color: #d4d4d8;
-      line-height: 1.45;
+      background: #1c2028; border: 1px solid rgba(59,130,246,0.25);
+      border-radius: 10px; padding: 9px 11px; font-size: 0.78rem; color: #d4d4d8; line-height: 1.45;
     }
     .guide-item-head {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      color: #60a5fa;
-      font-weight: 700;
-      font-size: 0.82rem;
-      margin-bottom: 3px;
+      display: flex; align-items: center; gap: 7px; color: #60a5fa;
+      font-weight: 700; font-size: 0.82rem; margin-bottom: 3px;
     }
 
-    /* === DAILY CHECK-IN SHEET === */
     @keyframes sheetBgIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes sheetBgOut { from { opacity: 1; } to { opacity: 0; } }
     @keyframes sheetSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
     @keyframes sheetSlideDown { from { transform: translateY(0); } to { transform: translateY(100%); } }
 
     .daily-welcome-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 950;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      background: rgba(0, 0, 0, 0.74);
-      animation: sheetBgIn 0.22s ease forwards;
+      position: fixed; inset: 0; z-index: 950; display: flex; align-items: flex-end;
+      justify-content: center; background: rgba(0, 0, 0, 0.74); animation: sheetBgIn 0.22s ease forwards;
     }
     .daily-welcome-overlay.closing { animation: sheetBgOut 0.2s ease forwards; pointer-events: none; }
     .daily-welcome-overlay.hidden { display: none !important; }
-
     .dw-sheet {
-      width: 100%;
-      max-width: 440px;
-      background: #15181e;
-      border-top: 2px solid var(--accent-solid);
-      border-radius: 22px 22px 0 0;
-      padding: 12px 22px calc(env(safe-area-inset-bottom) + 26px);
-      text-align: left;
-      animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards, borderFlash 2.4s infinite ease-in-out;
+      width: 100%; max-width: 440px; background: #15181e; border-top: 2px solid var(--accent-solid);
+      border-radius: 22px 22px 0 0; padding: 12px 22px calc(env(safe-area-inset-bottom) + 26px);
+      text-align: left; animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards, borderFlash 2.4s infinite ease-in-out;
     }
     .daily-welcome-overlay.closing .dw-sheet { animation: sheetSlideDown 0.22s ease forwards; }
-
     .dw-handle { width: 38px; height: 4px; background: rgba(255, 255, 255, 0.18); border-radius: 999px; margin: 0 auto 14px; }
     .dw-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .dw-brand { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-secondary); }
@@ -443,7 +353,7 @@
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
     <div class="welcome-box flash-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=53" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=54" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Optional Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -531,7 +441,7 @@
       </div>
       <span class="welcome-badge">Account Ready</span>
       <h2>Welcome to <span>IRONTRACK</span></h2>
-      <p id="welcomeOverlayText">Your account is ready. Track every lift and stay consistent.</p>
+      <p id="welcomeOverlayText">Your account is ready and synced to the cloud.</p>
       <p style="font-size:0.82rem; color:#9ca3af; margin:-4px 0 10px;">Your Friend ID: <strong id="welcomeFriendId" style="color:#fff; letter-spacing:1.5px;">------</strong></p>
       <p style="font-size:0.74rem; color:#9ca3af; background:#1c2028; border:1px solid rgba(59,130,246,0.22); border-radius:8px; padding:8px 10px; margin:0 0 14px;">Welcome email sent! Please check your <strong>Inbox</strong> (or <strong>Spam / Promotions</strong> folder and tap "Not Spam").</p>
       <button type="button" id="startAppBtn" class="btn-primary" style="width:100%;" onclick="closeWelcomeAndShowGuide()">Next: App Guide</button>
@@ -621,7 +531,7 @@
         <button type="button" id="showSignupBtn" class="switch-btn" onclick="toggleAuth('signup')">Sign Up</button>
       </div>
 
-      <form id="loginForm" class="form-grid" onsubmit="return handleLogin(event)" novalidate>
+      <form id="loginForm" class="form-grid" onsubmit="return window.handleCloudLogin(event)" novalidate>
         <div class="field">
           <label for="loginEmail">Email</label>
           <input type="email" id="loginEmail" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@email.com" required />
@@ -639,7 +549,7 @@
         <button type="submit" id="loginSubmitBtn" class="btn-primary">Login</button>
       </form>
 
-      <form id="signupForm" class="form-grid hidden" onsubmit="return handleSignup(event)">
+      <form id="signupForm" class="form-grid hidden" onsubmit="return window.handleCloudSignup(event)">
         <div class="field">
           <label for="signupEmail">Email</label>
           <input type="email" id="signupEmail" name="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@email.com" required />
@@ -680,24 +590,18 @@
             <input type="number" id="signupWeight" min="25" max="300" step="0.1" placeholder="70" required />
           </div>
         </div>
-        <button type="submit" class="btn-primary">Create Account</button>
+        <button type="submit" id="signupSubmitBtn" class="btn-primary">Create Account</button>
       </form>
 
-      <form id="resetForm" class="form-grid hidden" onsubmit="return handleResetPassword(event)">
+      <form id="resetForm" class="form-grid hidden" onsubmit="return window.handleCloudResetPassword(event)">
         <div class="field">
           <label for="resetEmail">Registered Email</label>
           <input type="email" id="resetEmail" autocapitalize="none" autocorrect="off" placeholder="you@email.com" required />
         </div>
-        <div class="field">
-          <label for="resetNewPass">New Password</label>
-          <div class="pass-wrap">
-            <input type="password" id="resetNewPass" placeholder="Min 6 characters" minlength="6" required />
-            <button type="button" class="eye-btn" onclick="togglePass('resetNewPass', this)" aria-label="Toggle password">
-              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
-          </div>
-        </div>
-        <button type="submit" class="btn-primary">Update Password</button>
+        <p style="font-size:0.78rem; color:#9ca3af; margin:0; line-height:1.45;">
+          We'll send a password reset link directly to your email inbox.
+        </p>
+        <button type="submit" class="btn-primary">Send Reset Link</button>
         <button type="button" class="link-btn" style="text-align:center;" onclick="toggleAuth('login')">Back to Login</button>
       </form>
 
@@ -1196,7 +1100,6 @@
   <div class="corner-credit">Developed by HSNY Labs</div>
 
   <script>
-    var USERS_KEY = "irontrack_users_v1";
     var SESSION_KEY = "irontrack_session_v1";
     var WORKOUTS_PREFIX = "irontrack_workouts_";
     var SPLIT_PREFIX = "irontrack_split_";
@@ -1222,11 +1125,8 @@
     function renderAvatar(el, photoUrl, username) {
       if (!el) return;
       var initial = (username || "U").charAt(0).toUpperCase();
-      if (photoUrl) {
-        el.innerHTML = '<img src="' + photoUrl + '" alt="avatar" />';
-      } else {
-        el.textContent = initial;
-      }
+      if (photoUrl) el.innerHTML = '<img src="' + photoUrl + '" alt="avatar" />';
+      else el.textContent = initial;
     }
 
     function handleProfilePicChange(e) {
@@ -1238,20 +1138,11 @@
         img.onload = function() {
           var canvas = document.createElement("canvas");
           var size = 160;
-          canvas.width = size;
-          canvas.height = size;
+          canvas.width = size; canvas.height = size;
           var ctx = canvas.getContext("2d");
           var minSide = Math.min(img.width, img.height);
-          var sx = (img.width - minSide) / 2;
-          var sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-          var dataUrl = canvas.toDataURL("image/jpeg", 0.72);
-          currentUser.photo = dataUrl;
-          var users = readJSONSafe(USERS_KEY, []);
-          for (var i = 0; i < users.length; i++) {
-            if (users[i].email === currentUser.email) users[i].photo = dataUrl;
-          }
-          writeJSONSafe(USERS_KEY, users);
+          ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
+          currentUser.photo = canvas.toDataURL("image/jpeg", 0.72);
           writeJSONSafe(SESSION_KEY, currentUser);
           renderProfile();
           if (window.syncMyProfileToCloud) window.syncMyProfileToCloud();
@@ -1264,11 +1155,6 @@
     function removeProfilePic() {
       if (!currentUser) return;
       currentUser.photo = "";
-      var users = readJSONSafe(USERS_KEY, []);
-      for (var i = 0; i < users.length; i++) {
-        if (users[i].email === currentUser.email) users[i].photo = "";
-      }
-      writeJSONSafe(USERS_KEY, users);
       writeJSONSafe(SESSION_KEY, currentUser);
       renderProfile();
       if (window.syncMyProfileToCloud) window.syncMyProfileToCloud();
@@ -1291,6 +1177,7 @@
 
     function confirmLogout() {
       closeLogoutModal();
+      if (window.handleCloudLogout) window.handleCloudLogout();
       localStorage.removeItem(SESSION_KEY);
       currentUser = null;
       document.getElementById("mainApp").classList.add("hidden");
@@ -1335,33 +1222,19 @@
 
     function sendWelcomeEmail(userEmail, userName, friendId) {
       if (!userEmail) return;
-      var payload = {
-        to_email: userEmail,
-        email: userEmail,
-        user_email: userEmail,
-        to_name: userName,
-        username: userName,
-        friend_id: friendId
-      };
+      var payload = { to_email: userEmail, email: userEmail, user_email: userEmail, to_name: userName, username: userName, friend_id: friendId };
       var trySend = function(attempts) {
         if (typeof emailjs !== "undefined") {
           emailjs.init({ publicKey: "XpPe6aVroPSNhy_SG" });
-          emailjs.send("service_yp72qd4", "template_y24ouaj", payload).then(
-            function(res) { console.log("Welcome email sent!", res.status); },
-            function(err) { console.error("Failed to send welcome email:", err); }
-          );
-        } else if (attempts > 0) {
-          setTimeout(function() { trySend(attempts - 1); }, 800);
-        }
+          emailjs.send("service_yp72qd4", "template_y24ouaj", payload).catch(console.error);
+        } else if (attempts > 0) setTimeout(function() { trySend(attempts - 1); }, 800);
       };
       trySend(5);
     }
 
     function switchBodyView(view) {
-      var front = document.getElementById("viewFront");
-      var back = document.getElementById("viewBack");
-      var btnF = document.getElementById("btnFrontMap");
-      var btnB = document.getElementById("btnBackMap");
+      var front = document.getElementById("viewFront"), back = document.getElementById("viewBack");
+      var btnF = document.getElementById("btnFrontMap"), btnB = document.getElementById("btnBackMap");
       if (view === "front") {
         front.classList.remove("hidden"); back.classList.add("hidden");
         btnF.classList.add("active"); btnB.classList.remove("active");
@@ -1399,35 +1272,19 @@
     }
     function writeJSONSafe(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
-    function generateUniqueFriendId(users) {
-      var id, tries = 0;
-      do { id = String(Math.floor(100000 + Math.random() * 900000)); tries++; }
-      while (users.some(function(u) { return String(u.friendId) === id; }) && tries < 500);
-      return id;
-    }
-
-    function ensureUserFriendId(user) {
-      if (user.friendId) return user;
-      var users = readJSONSafe(USERS_KEY, []);
-      user.friendId = generateUniqueFriendId(users);
-      for (var i = 0; i < users.length; i++) {
-        if (users[i].email === user.email) users[i].friendId = user.friendId;
-      }
-      writeJSONSafe(USERS_KEY, users);
-      writeJSONSafe(SESSION_KEY, user);
-      return user;
+    function generateFriendId() {
+      return String(Math.floor(100000 + Math.random() * 900000));
     }
 
     function copyFriendId() {
       if (!currentUser || !currentUser.friendId) return;
-      var idText = currentUser.friendId;
       var btn = document.getElementById("copyIdBtn");
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(idText).then(function() {
+        navigator.clipboard.writeText(currentUser.friendId).then(function() {
           btn.textContent = "Copied!";
           setTimeout(function() { btn.textContent = "Copy"; }, 1800);
         });
-      } else { prompt("Copy your Friend ID:", idText); }
+      } else { prompt("Copy your Friend ID:", currentUser.friendId); }
     }
 
     function isStandaloneMode() {
@@ -1437,9 +1294,7 @@
     // DISABLED: Allow all users & testers to enter directly via browser
     function checkInstallBanner() {
       var gate = document.getElementById("installGate");
-      if (gate) {
-        gate.classList.add("hidden");
-      }
+      if (gate) gate.classList.add("hidden");
       document.body.style.overflow = "";
     }
 
@@ -1555,91 +1410,7 @@
 
     function handleForgotPass() {
       toggleAuth("reset");
-      document.getElementById("authMsg").textContent = "Enter your email and new password.";
-    }
-
-    function handleResetPassword(e) {
-      e.preventDefault();
-      var email = document.getElementById("resetEmail").value.trim().toLowerCase();
-      var newPass = document.getElementById("resetNewPass").value;
-      var msg = document.getElementById("authMsg");
-      var users = readJSONSafe(USERS_KEY, []);
-      var idx = users.findIndex(function(u) { return (u.email || "").trim().toLowerCase() === email; });
-      if (idx === -1) { msg.style.color = "#f87171"; msg.textContent = "Email not found."; return false; }
-      users[idx].password = newPass;
-      writeJSONSafe(USERS_KEY, users);
-      document.getElementById("resetEmail").value = "";
-      document.getElementById("resetNewPass").value = "";
-      toggleAuth("login");
-      document.getElementById("loginEmail").value = email;
-      msg.style.color = "#4ade80";
-      msg.textContent = "Password updated! You can login now.";
-      return false;
-    }
-
-    function handleSignup(e) {
-      e.preventDefault();
-      var email = document.getElementById("signupEmail").value.trim().toLowerCase();
-      var username = document.getElementById("signupUsername").value.trim().replace(/^@+/, "");
-      var password = document.getElementById("signupPassword").value;
-      var age = Number(document.getElementById("signupAge").value);
-      var gender = document.getElementById("signupGender").value;
-      var height = Number(document.getElementById("signupHeight").value);
-      var weight = Number(document.getElementById("signupWeight").value);
-      var msg = document.getElementById("authMsg");
-      var users = readJSONSafe(USERS_KEY, []);
-      if (users.some(function(u) { return (u.email || "").trim().toLowerCase() === email; })) {
-        msg.style.color = "#f87171";
-        msg.textContent = "Email already registered. Please login.";
-        return false;
-      }
-      var newUser = {
-        email: email, username: username, password: password,
-        age: age, gender: gender, height: height, weight: weight,
-        friendId: generateUniqueFriendId(users), photo: ""
-      };
-      users.push(newUser);
-      writeJSONSafe(USERS_KEY, users);
-      writeJSONSafe(SESSION_KEY, newUser);
-      currentUser = newUser;
-      localStorage.setItem(DAILY_WELCOME_PREFIX + newUser.username, new Date().toISOString().slice(0, 10));
-      sendWelcomeEmail(newUser.email, newUser.username, newUser.friendId);
-      document.getElementById("welcomeFriendId").textContent = newUser.friendId;
-      document.getElementById("welcomeOverlay").classList.remove("hidden");
-      openApp();
-      return false;
-    }
-
-    function handleLogin(e) {
-      if (e && e.preventDefault) e.preventDefault();
-      var emailEl = document.getElementById("loginEmail");
-      var passEl = document.getElementById("loginPassword");
-      var msg = document.getElementById("authMsg");
-      var email = (emailEl.value || "").trim().toLowerCase();
-      var password = passEl.value || "";
-
-      if (!email || !password) {
-        msg.style.color = "#f87171";
-        msg.textContent = "Please enter both email and password.";
-        return false;
-      }
-
-      var users = readJSONSafe(USERS_KEY, []);
-      var found = users.find(function(u) {
-        return (u.email || "").trim().toLowerCase() === email && u.password === password;
-      });
-
-      if (!found) {
-        msg.style.color = "#f87171";
-        msg.textContent = "Account not found on this device. Please Sign Up once or check your password.";
-        return false;
-      }
-
-      msg.textContent = "";
-      currentUser = ensureUserFriendId(found);
-      writeJSONSafe(SESSION_KEY, currentUser);
-      openApp();
-      return false;
+      document.getElementById("authMsg").textContent = "";
     }
 
     function switchTab(tabId) {
@@ -1699,11 +1470,8 @@
     function calcWeeklyProgress(username) {
       var list = readJSONSafe(WORKOUTS_PREFIX + username, []);
       var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
-      var weekSets = 0, weekVol = 0;
-      var muscleDays = {};
-      var gymDaySet = {};
+      var weekSets = 0, weekVol = 0, muscleDays = {}, gymDaySet = {};
       TARGET_MUSCLES.forEach(function(m) { muscleDays[m] = {}; });
-
       list.forEach(function(w) {
         if ((w.ts || Date.now()) >= weekAgo) {
           weekSets += Number(w.sets || 0);
@@ -1712,9 +1480,7 @@
           if (muscleDays[w.muscle]) muscleDays[w.muscle][w.date] = true;
         }
       });
-
-      var totalScore = 0, maxScore = TARGET_MUSCLES.length * 2;
-      var missingMuscles = [], muscleCounts = {};
+      var totalScore = 0, maxScore = TARGET_MUSCLES.length * 2, missingMuscles = [], muscleCounts = {};
       TARGET_MUSCLES.forEach(function(m) {
         var uniqueDays = Object.keys(muscleDays[m]).length;
         var capped = Math.min(2, uniqueDays);
@@ -1722,16 +1488,10 @@
         totalScore += capped;
         if (capped < 2) missingMuscles.push(m);
       });
-
       return {
-        list: list,
-        weekSets: weekSets,
-        weekVol: weekVol,
-        gymDays: Object.keys(gymDaySet).length,
-        totalScore: totalScore,
-        maxScore: maxScore,
-        missingMuscles: missingMuscles,
-        muscleCounts: muscleCounts,
+        list: list, weekSets: weekSets, weekVol: weekVol,
+        gymDays: Object.keys(gymDaySet).length, totalScore: totalScore,
+        maxScore: maxScore, missingMuscles: missingMuscles, muscleCounts: muscleCounts,
         pct: Math.round((totalScore / maxScore) * 100)
       };
     }
@@ -1777,14 +1537,11 @@
       currentUser.age = Number(document.getElementById("editAge").value);
       currentUser.height = Number(document.getElementById("editHeight").value);
       currentUser.weight = Number(document.getElementById("editWeight").value);
-      var users = readJSONSafe(USERS_KEY, []);
-      for (var i = 0; i < users.length; i++) {
-        if (users[i].email === currentUser.email) users[i] = currentUser;
-      }
-      writeJSONSafe(USERS_KEY, users);
       writeJSONSafe(SESSION_KEY, currentUser);
       renderProfile();
-      document.getElementById("profMsg").textContent = "Profile updated.";
+      if (window.syncMyProfileToCloud) window.syncMyProfileToCloud();
+      document.getElementById("profMsg").style.color = "#4ade80";
+      document.getElementById("profMsg").textContent = "Profile updated & synced!";
       setTimeout(function() { document.getElementById("profMsg").textContent = ""; }, 2000);
       return false;
     }
@@ -1795,17 +1552,17 @@
       document.getElementById("myIdPill").textContent = "ID: " + (currentUser.friendId || "------");
       document.getElementById("profUsername").textContent = "@" + currentUser.username;
       document.getElementById("profEmail").textContent = currentUser.email;
-      document.getElementById("profGender").textContent = currentUser.gender;
-      var hM = currentUser.height / 100;
+      document.getElementById("profGender").textContent = currentUser.gender || "-";
+      var hM = (currentUser.height || 0) / 100;
       document.getElementById("profBmi").textContent = hM > 0 ? (currentUser.weight / (hM * hM)).toFixed(1) : "-";
-      document.getElementById("editAge").value = currentUser.age;
-      document.getElementById("editHeight").value = currentUser.height;
-      document.getElementById("editWeight").value = currentUser.weight;
+      document.getElementById("editAge").value = currentUser.age || "";
+      document.getElementById("editHeight").value = currentUser.height || "";
+      document.getElementById("editWeight").value = currentUser.weight || "";
       renderAvatar(document.getElementById("avatarInitial"), currentUser.photo, currentUser.username);
       renderAvatar(document.getElementById("profAvatarBig"), currentUser.photo, currentUser.username);
       document.getElementById("introName").textContent = "@" + currentUser.username;
       document.getElementById("welcomeText").textContent = "Welcome back, " + currentUser.username;
-      document.getElementById("introStats").textContent = currentUser.height + " cm • " + currentUser.weight + " kg • " + currentUser.age + " yrs";
+      document.getElementById("introStats").textContent = (currentUser.height || "-") + " cm • " + (currentUser.weight || "-") + " kg • " + (currentUser.age || "-") + " yrs";
     }
 
     function renderAll() {
@@ -1903,18 +1660,14 @@
       checkInstallBanner();
       updateClock();
       setInterval(updateClock, 30000);
-      var saved = readJSONSafe(SESSION_KEY, null);
-      if (saved && saved.email) {
-        currentUser = ensureUserFriendId(saved);
-        openApp();
-      }
     });
   </script>
 
-  <!-- FIREBASE CLOUD SYNC + ANALYTICS (IRONTRACK) -->
+  <!-- FIREBASE AUTH + FULL CLOUD SYNC + ANALYTICS (IRONTRACK) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, setDoc, getDoc, updateDoc, arrayUnion, arrayRemove, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -1929,6 +1682,7 @@
 
     const app = initializeApp(firebaseConfig);
     const analytics = getAnalytics(app);
+    const auth = getAuth(app);
     const db = getFirestore(app);
 
     function avatarHtml(photo, username) {
@@ -1938,6 +1692,156 @@
         : `<div class="avatar-sm">${init}</div>`;
     }
 
+    // 1. CLOUD SIGN UP
+    window.handleCloudSignup = function(e) {
+      e.preventDefault();
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const username = document.getElementById("signupUsername").value.trim().replace(/^@+/, "");
+      const password = document.getElementById("signupPassword").value;
+      const age = Number(document.getElementById("signupAge").value);
+      const gender = document.getElementById("signupGender").value;
+      const height = Number(document.getElementById("signupHeight").value);
+      const weight = Number(document.getElementById("signupWeight").value);
+      const msg = document.getElementById("authMsg");
+      const btn = document.getElementById("signupSubmitBtn");
+
+      msg.style.color = "#9ca3af";
+      msg.textContent = "Creating cloud account...";
+      btn.disabled = true;
+
+      createUserWithEmailAndPassword(auth, email, password)
+        .then(async (cred) => {
+          const uid = cred.user.uid;
+          const friendId = generateFriendId();
+          const newUser = {
+            uid, email, username, age, gender, height, weight, friendId, photo: ""
+          };
+          // Save uid -> friendId map
+          await setDoc(doc(db, "authUsers", uid), { friendId, email, username });
+          // Save full user profile in users/{friendId}
+          await setDoc(doc(db, "users", friendId), {
+            uid, friendId, username, email, age, gender, height, weight,
+            photo: "", split: "PPL", gymDays: 0, progress: 0, hits: 0, volume: 0,
+            recentWorkouts: [], allWorkouts: [], friends: [], requests: [], updatedAt: Date.now()
+          });
+          currentUser = newUser;
+          writeJSONSafe(SESSION_KEY, currentUser);
+          localStorage.setItem(DAILY_WELCOME_PREFIX + username, new Date().toISOString().slice(0, 10));
+          sendWelcomeEmail(email, username, friendId);
+          document.getElementById("welcomeFriendId").textContent = friendId;
+          document.getElementById("welcomeOverlay").classList.remove("hidden");
+          msg.textContent = "";
+          btn.disabled = false;
+          openApp();
+        })
+        .catch((err) => {
+          btn.disabled = false;
+          msg.style.color = "#f87171";
+          msg.textContent = err.code === "auth/email-already-in-use"
+            ? "Email already registered. Please Login instead."
+            : err.message;
+        });
+      return false;
+    };
+
+    // 2. CLOUD LOGIN
+    window.handleCloudLogin = function(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+      const msg = document.getElementById("authMsg");
+      const btn = document.getElementById("loginSubmitBtn");
+
+      if (!email || !password) {
+        msg.style.color = "#f87171";
+        msg.textContent = "Please enter both email and password.";
+        return false;
+      }
+
+      msg.style.color = "#9ca3af";
+      msg.textContent = "Signing in...";
+      btn.disabled = true;
+
+      signInWithEmailAndPassword(auth, email, password)
+        .then(async (cred) => {
+          await loadUserFromCloud(cred.user);
+          msg.textContent = "";
+          btn.disabled = false;
+        })
+        .catch((err) => {
+          btn.disabled = false;
+          msg.style.color = "#f87171";
+          msg.textContent = (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found")
+            ? "Wrong email or password. If you signed up before the cloud update, please Sign Up once."
+            : err.message;
+        });
+      return false;
+    };
+
+    // 3. CLOUD PASSWORD RESET
+    window.handleCloudResetPassword = function(e) {
+      e.preventDefault();
+      const email = document.getElementById("resetEmail").value.trim().toLowerCase();
+      const msg = document.getElementById("authMsg");
+      sendPasswordResetEmail(auth, email)
+        .then(() => {
+          msg.style.color = "#4ade80";
+          msg.textContent = "Reset link sent! Check your email inbox or spam folder.";
+          toggleAuth("login");
+        })
+        .catch((err) => {
+          msg.style.color = "#f87171";
+          msg.textContent = err.message;
+        });
+      return false;
+    };
+
+    // 4. CLOUD LOGOUT
+    window.handleCloudLogout = function() {
+      signOut(auth).catch(console.error);
+    };
+
+    // 5. LOAD PROFILE + ALL WORKOUTS FROM FIRESTORE
+    async function loadUserFromCloud(fbUser) {
+      const uid = fbUser.uid;
+      const mapSnap = await getDoc(doc(db, "authUsers", uid));
+      if (!mapSnap.exists()) return;
+      const friendId = String(mapSnap.data().friendId);
+      const userSnap = await getDoc(doc(db, "users", friendId));
+      if (!userSnap.exists()) return;
+      const d = userSnap.data();
+
+      currentUser = {
+        uid,
+        friendId,
+        email: d.email || fbUser.email,
+        username: d.username || "athlete",
+        age: d.age || 20,
+        gender: d.gender || "Male",
+        height: d.height || 170,
+        weight: d.weight || 70,
+        photo: d.photo || ""
+      };
+      writeJSONSafe(SESSION_KEY, currentUser);
+
+      // Sync cloud workouts -> localStorage so all charts & PRs match across browser & Home Screen
+      if (Array.isArray(d.allWorkouts)) {
+        writeJSONSafe(WORKOUTS_PREFIX + currentUser.username, d.allWorkouts);
+      }
+      if (d.split) {
+        localStorage.setItem(SPLIT_PREFIX + currentUser.username, d.split);
+      }
+      openApp();
+    }
+
+    // Auto-restore session when app opens in browser OR Home Screen
+    onAuthStateChanged(auth, async (fbUser) => {
+      if (fbUser && !currentUser) {
+        await loadUserFromCloud(fbUser);
+      }
+    });
+
+    // 6. SYNC PROFILE + FULL WORKOUT HISTORY TO FIRESTORE
     window.syncMyProfileToCloud = async function() {
       if (typeof currentUser === "undefined" || !currentUser || !currentUser.friendId) return;
       const stats = calcWeeklyProgress(currentUser.username);
@@ -1946,6 +1850,10 @@
         friendId: String(currentUser.friendId),
         username: currentUser.username || "athlete",
         email: currentUser.email || "",
+        age: currentUser.age || 20,
+        gender: currentUser.gender || "Male",
+        height: currentUser.height || 170,
+        weight: currentUser.weight || 70,
         photo: currentUser.photo || "",
         split: split,
         gymDays: stats.gymDays || 0,
@@ -1953,6 +1861,7 @@
         hits: stats.totalScore || 0,
         volume: Math.round(stats.weekVol || 0),
         recentWorkouts: (stats.list || []).slice(0, 10),
+        allWorkouts: stats.list || [],
         updatedAt: Date.now()
       }, { merge: true });
     };
@@ -1962,43 +1871,23 @@
       const input = document.getElementById("friendIdInput");
       const msg = document.getElementById("friendMsg");
       const targetId = String(input.value).trim();
-      if (!currentUser || !currentUser.friendId) {
-        msg.textContent = "Please login first.";
-        return false;
-      }
-      if (targetId === String(currentUser.friendId)) {
-        msg.textContent = "You can't add your own Friend ID.";
-        return false;
-      }
+      if (!currentUser || !currentUser.friendId) { msg.textContent = "Please login first."; return false; }
+      if (targetId === String(currentUser.friendId)) { msg.textContent = "You can't add your own Friend ID."; return false; }
       msg.style.color = "#9ca3af";
       msg.textContent = "Searching for athlete...";
       try {
         const mySnap = await getDoc(doc(db, "users", String(currentUser.friendId)));
-        const myData = mySnap.exists() ? mySnap.data() : {};
-        const myFriends = myData.friends || [];
-        if (myFriends.includes(targetId)) {
-          msg.style.color = "#f59e0b";
-          msg.textContent = "You're already friends with this user!";
-          return false;
-        }
-
+        const myFriends = (mySnap.exists() ? mySnap.data().friends : []) || [];
+        if (myFriends.includes(targetId)) { msg.style.color = "#f59e0b"; msg.textContent = "You're already friends with this user!"; return false; }
         const targetRef = doc(db, "users", targetId);
         const snap = await getDoc(targetRef);
-        if (!snap.exists()) {
-          msg.style.color = "#f87171";
-          msg.textContent = "Friend ID not found. Double-check the 6-digit code.";
-          return false;
-        }
-
+        if (!snap.exists()) { msg.style.color = "#f87171"; msg.textContent = "Friend ID not found. Double-check the 6-digit code."; return false; }
         const targetData = snap.data();
-        const existingReqs = targetData.requests || [];
-        if (existingReqs.includes(String(currentUser.friendId))) {
+        if ((targetData.requests || []).includes(String(currentUser.friendId))) {
           msg.style.color = "#60a5fa";
           msg.textContent = `Request already sent to @${targetData.username} — waiting for them to accept.`;
-          input.value = "";
-          return false;
+          input.value = ""; return false;
         }
-
         await updateDoc(targetRef, { requests: arrayUnion(String(currentUser.friendId)) });
         await window.syncMyProfileToCloud();
         msg.style.color = "#4ade80";
@@ -2013,12 +1902,9 @@
     };
 
     window.acceptCloudRequest = async function(fromId) {
-      const myId = String(currentUser.friendId);
-      const cleanFromId = String(fromId);
-      const myRef = doc(db, "users", myId);
-      const fromRef = doc(db, "users", cleanFromId);
-      await updateDoc(myRef, { requests: arrayRemove(cleanFromId), friends: arrayUnion(cleanFromId) });
-      await updateDoc(fromRef, { friends: arrayUnion(myId) });
+      const myId = String(currentUser.friendId), cleanFromId = String(fromId);
+      await updateDoc(doc(db, "users", myId), { requests: arrayRemove(cleanFromId), friends: arrayUnion(cleanFromId) });
+      await updateDoc(doc(db, "users", cleanFromId), { friends: arrayUnion(myId) });
       showInAppToast("Friend Added!", "You're now connected and can view each other's progress.");
     };
 
@@ -2039,74 +1925,53 @@
       document.getElementById("fdVolume").textContent = Math.round(f.volume || 0).toLocaleString();
       document.getElementById("fdHits").textContent = (f.hits || 0) + "/16 hits";
       document.getElementById("fdProgressFill").style.width = (f.progress || 0) + "%";
-
       const exList = document.getElementById("fdExercises");
       exList.innerHTML = "";
       const recents = f.recentWorkouts || [];
-      if (recents.length === 0) {
-        exList.innerHTML = '<li class="empty-state">No workouts logged yet.</li>';
-      } else {
-        recents.forEach(w => {
-          const li = document.createElement("li");
-          li.className = "workout-item";
-          li.innerHTML = `<div><strong>${w.exercise || w.muscle}</strong><small>${w.date || ""} • ${w.sets}x${w.reps} @ ${w.weight}kg</small></div>`;
-          exList.appendChild(li);
-        });
-      }
+      if (recents.length === 0) exList.innerHTML = '<li class="empty-state">No workouts logged yet.</li>';
+      else recents.forEach(w => {
+        const li = document.createElement("li");
+        li.className = "workout-item";
+        li.innerHTML = `<div><strong>${w.exercise || w.muscle}</strong><small>${w.date || ""} • ${w.sets}x${w.reps} @ ${w.weight}kg</small></div>`;
+        exList.appendChild(li);
+      });
       document.getElementById("friendDetailCard").classList.remove("hidden");
     };
 
-    let unsubUser = null;
-    let renderVersion = 0;
-    let lastReqCount = null;
-
+    let unsubUser = null, renderVersion = 0, lastReqCount = null;
     window.startCloudListener = function() {
       if (typeof currentUser === "undefined" || !currentUser || !currentUser.friendId) return;
       window.syncMyProfileToCloud();
       if (unsubUser) unsubUser();
-
       unsubUser = onSnapshot(doc(db, "users", String(currentUser.friendId)), async (snap) => {
         if (!snap.exists()) return;
         const myVersion = ++renderVersion;
         const data = snap.data();
-
-        // Deduplicate IDs so the same user NEVER renders twice
         const requests = [...new Set((data.requests || []).map(String))];
         const friends = [...new Set((data.friends || []).map(String))];
-
-        // Update red notification badge on bell icon
         const badge = document.getElementById("notiBadge");
-        if (badge) {
-          badge.textContent = requests.length;
-          badge.classList.toggle("hidden", requests.length === 0);
-        }
-
-        // Trigger in-app toast when a NEW request arrives
+        if (badge) { badge.textContent = requests.length; badge.classList.toggle("hidden", requests.length === 0); }
         if (lastReqCount !== null && requests.length > lastReqCount) {
           showInAppToast("New Friend Request", `You have ${requests.length} pending request(s). Tap to view.`);
         }
         lastReqCount = requests.length;
 
-        // Fetch request profiles in parallel first, then render once (prevents duplicates!)
         const reqProfiles = await Promise.all(requests.map(async (rid) => {
           const rSnap = await getDoc(doc(db, "users", rid));
           return { rid, rData: rSnap.exists() ? rSnap.data() : {} };
         }));
-
         if (myVersion !== renderVersion) return;
-        const notiList = document.getElementById("notiList");
-        const notiEmpty = document.getElementById("notiEmpty");
+        const notiList = document.getElementById("notiList"), notiEmpty = document.getElementById("notiEmpty");
         if (notiList && notiEmpty) {
           notiList.innerHTML = "";
           notiEmpty.classList.toggle("hidden", reqProfiles.length > 0);
           reqProfiles.forEach(({ rid, rData }) => {
-            const rName = rData.username ? "@" + rData.username : "ID: " + rid;
             const li = document.createElement("li");
             li.className = "workout-item";
             li.innerHTML = `
               <div style="display:flex; align-items:center; gap:9px;">
                 ${avatarHtml(rData.photo || "", rData.username || "U")}
-                <div><strong>${rName}</strong><small>ID: ${rid}</small></div>
+                <div><strong>${rData.username ? "@" + rData.username : "ID: " + rid}</strong><small>ID: ${rid}</small></div>
               </div>
               <div style="display:flex; gap:6px;">
                 <button type="button" class="btn-primary btn-sm" onclick="acceptCloudRequest('${rid}')">Accept</button>
@@ -2116,15 +1981,12 @@
           });
         }
 
-        // Fetch friend profiles in parallel first, then render once (prevents duplicates!)
         const friendProfiles = await Promise.all(friends.map(async (fid) => {
           const fSnap = await getDoc(doc(db, "users", fid));
           return fSnap.exists() ? fSnap.data() : null;
         }));
-
         if (myVersion !== renderVersion) return;
-        const fList = document.getElementById("friendsList");
-        const fEmpty = document.getElementById("friendsEmpty");
+        const fList = document.getElementById("friendsList"), fEmpty = document.getElementById("friendsEmpty");
         if (fList && fEmpty) {
           const validFriends = friendProfiles.filter(Boolean);
           fList.innerHTML = "";
@@ -2154,7 +2016,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
-        navigator.serviceWorker.register("sw.js?v=53").catch(function(err) {
+        navigator.serviceWorker.register("sw.js?v=54").catch(function(err) {
           console.log("SW register failed:", err);
         });
       });
