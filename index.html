@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=56" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=56" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=56" />
-  <link rel="stylesheet" href="style.css?v=56" />
+  <link rel="manifest" href="manifest.json?v=58" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=58" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=58" />
+  <link rel="stylesheet" href="style.css?v=58" />
 
   <style>
     :root {
@@ -100,7 +100,7 @@
     }
     .noti-toast.hidden { display: none !important; }
 
-    /* === REST TIMER BAR (TOP CENTERED + ALARM FLASH) === */
+    /* === REST TIMER BAR (TOP CENTERED + AESTHETIC ALARM) === */
     @keyframes rtDropIn {
       0% { opacity: 0; transform: translate(-50%, -18px); }
       100% { opacity: 1; transform: translate(-50%, 0); }
@@ -135,11 +135,30 @@
     .rest-timer-bar.alarm-ringing {
       animation: rtAlarmFlash 0.65s infinite ease-in-out !important;
     }
+    .rt-close-x {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e5e7eb;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 1rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .rt-close-x:active { background: rgba(239, 68, 68, 0.45); }
     .rt-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding-right: 30px;
     }
     .rt-display {
       font-size: 1.3rem;
@@ -183,8 +202,8 @@
       flex-wrap: wrap;
     }
     .rt-custom-input {
-      width: 58px;
-      padding: 4px 6px;
+      width: 42px;
+      padding: 4px 4px;
       border-radius: 7px;
       border: 1px solid rgba(59, 130, 246, 0.35);
       background: #111827;
@@ -472,7 +491,7 @@
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
     <div class="welcome-box flash-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=56" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=58" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Optional Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -795,7 +814,7 @@
           <p class="science-note" id="progressNote">Hit every muscle group 2x on different days this week to reach 100%.</p>
         </section>
 
-        <!-- PURE SVG ANATOMY HEATMAP (LARGE 410px) -->
+        <!-- PURE SVG ANATOMY HEATMAP -->
         <section class="card">
           <div class="card-header">
             <h2>Weekly Muscle Map</h2>
@@ -1082,7 +1101,6 @@
         <section class="card">
           <h2>My Profile</h2>
 
-          <!-- PROFILE PICTURE UPLOAD -->
           <div class="prof-avatar-wrap">
             <div class="prof-avatar-big" id="profAvatarBig" onclick="document.getElementById('profPicInput').click()">U</div>
             <div style="flex:1;">
@@ -1190,8 +1208,9 @@
       <p class="quote-text">"One day or day one."</p>
     </div>
 
-    <!-- FLOATING REST TIMER (TOP CENTERED + REPEATING ALARM) -->
+    <!-- FLOATING REST TIMER (1M / 2M / 3M + CUSTOM MIN:SEC + AESTHETIC CHIME) -->
     <div id="restTimerBar" class="rest-timer-bar hidden">
+      <button type="button" class="rt-close-x" onclick="closeRestTimer()" aria-label="Close timer">×</button>
       <div class="rt-top">
         <div>
           <small id="rtLabel" style="display:block; font-size:0.65rem; color:#9ca3af; text-transform:uppercase; letter-spacing:0.6px;">Rest Timer</small>
@@ -1201,16 +1220,19 @@
           <button type="button" id="rtMinusBtn" class="rt-btn" onclick="adjustRestTimer(-15)">-15s</button>
           <button type="button" id="rtPlusBtn" class="rt-btn" onclick="adjustRestTimer(15)">+15s</button>
           <button type="button" id="rtPauseBtn" class="rt-btn rt-btn-primary" onclick="togglePauseRestTimer()">Pause</button>
-          <button type="button" id="rtCloseBtn" class="rt-btn rt-btn-danger" onclick="closeRestTimer()">Skip</button>
+          <button type="button" id="rtStopBtn" class="rt-btn rt-btn-danger" onclick="stopTimerOnly()">Stop</button>
         </div>
       </div>
       <div class="rt-presets">
-        <button type="button" class="rt-btn" onclick="startRestTimer(60)">60s</button>
-        <button type="button" class="rt-btn" onclick="startRestTimer(90)">90s</button>
-        <button type="button" class="rt-btn" onclick="startRestTimer(120)">120s</button>
-        <button type="button" class="rt-btn" onclick="startRestTimer(180)">180s</button>
-        <input type="number" id="rtCustomSec" class="rt-custom-input" min="5" max="900" placeholder="Sec" />
-        <button type="button" class="rt-btn rt-btn-primary" onclick="startCustomRestTimer()">Set</button>
+        <button type="button" class="rt-btn" onclick="startRestTimer(60)">1m</button>
+        <button type="button" class="rt-btn" onclick="startRestTimer(120)">2m</button>
+        <button type="button" class="rt-btn" onclick="startRestTimer(180)">3m</button>
+        <div style="display:flex; align-items:center; gap:4px; margin-left:auto;">
+          <input type="number" id="rtCustomMin" class="rt-custom-input" min="0" max="60" placeholder="Min" />
+          <span style="color:#9ca3af; font-size:0.75rem;">:</span>
+          <input type="number" id="rtCustomSec" class="rt-custom-input" min="0" max="59" placeholder="Sec" />
+          <button type="button" class="rt-btn rt-btn-primary" onclick="startCustomRestTimer()">Start</button>
+        </div>
       </div>
     </div>
 
@@ -1797,10 +1819,11 @@
       });
     }
 
-    // === REST TIMER + LOUD REPEATING PHONE ALARM ===
+    // === REST TIMER + AESTHETIC CHIME + SYSTEM NOTIFICATION ===
     var restTimerInterval = null;
     var alarmLoopInterval = null;
     var sharedAudioCtx = null;
+    var restEndTime = 0;
     var restTimeLeft = 90;
     var restDefaultSec = Number(localStorage.getItem("irontrack_rest_default") || 90);
     var restTimerPaused = false;
@@ -1810,58 +1833,79 @@
         if (!sharedAudioCtx) {
           sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
-        if (sharedAudioCtx.state === "suspended") {
-          sharedAudioCtx.resume();
-        }
+        if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
       } catch (e) {}
     }
 
-    function playAlarmBurst() {
+    function requestNotificationPermission() {
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(function() {});
+      }
+    }
+
+    function sendSystemRestNotification() {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      var title = "IRONTRACK — Rest Complete";
+      var options = {
+        body: "Masa rehat tamat! Sedia untuk set seterusnya.",
+        icon: "gemini-svg%203%20(1).png?v=58",
+        tag: "irontrack-rest-timer",
+        renotify: true
+      };
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then(function(reg) {
+          reg.showNotification(title, options);
+        }).catch(function() {
+          try { new Notification(title, options); } catch (e) {}
+        });
+      } else {
+        try { new Notification(title, options); } catch (e) {}
+      }
+    }
+
+    function playAestheticChime() {
       try {
         unlockAudio();
         var ctx = sharedAudioCtx;
         if (!ctx) return;
-        // 3 loud high-pitched alarm beeps per burst
         var notes = [
-          { t: 0.00, f: 980 },
-          { t: 0.22, f: 1180 },
-          { t: 0.44, f: 980 }
+          { t: 0.00, f: 659.25, d: 0.55 },
+          { t: 0.22, f: 987.77, d: 0.55 },
+          { t: 0.44, f: 1318.51, d: 0.75 }
         ];
         notes.forEach(function(n) {
           var osc = ctx.createOscillator();
           var gain = ctx.createGain();
-          osc.type = "sawtooth";
+          osc.type = "sine";
           osc.frequency.setValueAtTime(n.f, ctx.currentTime + n.t);
-          gain.gain.setValueAtTime(0.95, ctx.currentTime + n.t);
-          gain.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + n.t + 0.18);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.75, ctx.currentTime + n.t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.t + n.d);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(ctx.currentTime + n.t);
-          osc.stop(ctx.currentTime + n.t + 0.18);
+          osc.stop(ctx.currentTime + n.t + n.d + 0.05);
         });
       } catch (e) {}
-      if (navigator.vibrate) navigator.vibrate([350, 120, 350]);
+      if (navigator.vibrate) navigator.vibrate([220, 100, 220]);
     }
 
     function startAlarmLoop() {
       stopAlarmLoop();
       var bar = document.getElementById("restTimerBar");
       var label = document.getElementById("rtLabel");
-      var closeBtn = document.getElementById("rtCloseBtn");
+      var stopBtn = document.getElementById("rtStopBtn");
       var pauseBtn = document.getElementById("rtPauseBtn");
-      var minusBtn = document.getElementById("rtMinusBtn");
-      var plusBtn = document.getElementById("rtPlusBtn");
 
       if (bar) bar.classList.add("alarm-ringing");
-      if (label) label.textContent = "ALARM RINGING!";
-      if (closeBtn) closeBtn.textContent = "STOP ALARM";
+      if (label) label.textContent = "REST COMPLETE";
+      if (stopBtn) stopBtn.textContent = "Stop Alarm";
       if (pauseBtn) pauseBtn.style.display = "none";
-      if (minusBtn) minusBtn.style.display = "none";
-      if (plusBtn) plusBtn.style.display = "none";
       document.getElementById("rtDisplay").textContent = "TIME'S UP!";
 
-      playAlarmBurst();
-      alarmLoopInterval = setInterval(playAlarmBurst, 1150);
+      sendSystemRestNotification();
+      playAestheticChime();
+      alarmLoopInterval = setInterval(playAestheticChime, 1600);
     }
 
     function stopAlarmLoop() {
@@ -1869,17 +1913,13 @@
       alarmLoopInterval = null;
       var bar = document.getElementById("restTimerBar");
       var label = document.getElementById("rtLabel");
-      var closeBtn = document.getElementById("rtCloseBtn");
+      var stopBtn = document.getElementById("rtStopBtn");
       var pauseBtn = document.getElementById("rtPauseBtn");
-      var minusBtn = document.getElementById("rtMinusBtn");
-      var plusBtn = document.getElementById("rtPlusBtn");
 
       if (bar) bar.classList.remove("alarm-ringing");
       if (label) label.textContent = "Rest Timer";
-      if (closeBtn) closeBtn.textContent = "Skip";
+      if (stopBtn) stopBtn.textContent = "Stop";
       if (pauseBtn) pauseBtn.style.display = "";
-      if (minusBtn) minusBtn.style.display = "";
-      if (plusBtn) plusBtn.style.display = "";
     }
 
     function formatTimer(sec) {
@@ -1891,56 +1931,86 @@
 
     function openRestTimer() {
       unlockAudio();
+      requestNotificationPermission();
       startRestTimer(restDefaultSec);
     }
 
     function startRestTimer(seconds) {
       unlockAudio();
+      requestNotificationPermission();
       stopAlarmLoop();
       clearInterval(restTimerInterval);
       restDefaultSec = Math.max(5, Number(seconds) || 90);
       localStorage.setItem("irontrack_rest_default", restDefaultSec);
       restTimeLeft = restDefaultSec;
+      restEndTime = Date.now() + restTimeLeft * 1000;
       restTimerPaused = false;
+
       var bar = document.getElementById("restTimerBar");
       var btn = document.getElementById("rtPauseBtn");
       if (bar) bar.classList.remove("hidden");
       if (btn) btn.textContent = "Pause";
       document.getElementById("rtDisplay").textContent = formatTimer(restTimeLeft);
 
-      restTimerInterval = setInterval(function() {
-        if (restTimerPaused) return;
-        restTimeLeft--;
-        document.getElementById("rtDisplay").textContent = formatTimer(restTimeLeft);
-        if (restTimeLeft <= 0) {
-          clearInterval(restTimerInterval);
-          startAlarmLoop();
-        }
-      }, 1000);
+      restTimerInterval = setInterval(tickRestTimer, 500);
     }
 
+    function tickRestTimer() {
+      if (restTimerPaused) return;
+      restTimeLeft = Math.max(0, Math.ceil((restEndTime - Date.now()) / 1000));
+      document.getElementById("rtDisplay").textContent = formatTimer(restTimeLeft);
+      if (restTimeLeft <= 0) {
+        clearInterval(restTimerInterval);
+        startAlarmLoop();
+      }
+    }
+
+    document.addEventListener("visibilitychange", function() {
+      if (!document.hidden && restEndTime > 0 && !restTimerPaused && !alarmLoopInterval) {
+        tickRestTimer();
+      }
+    });
+
     function startCustomRestTimer() {
-      unlockAudio();
-      var val = Number(document.getElementById("rtCustomSec").value);
-      if (val >= 5 && val <= 900) {
-        startRestTimer(val);
+      var minVal = Number(document.getElementById("rtCustomMin").value) || 0;
+      var secVal = Number(document.getElementById("rtCustomSec").value) || 0;
+      var totalSec = (minVal * 60) + secVal;
+
+      if (totalSec >= 5 && totalSec <= 3600) {
+        startRestTimer(totalSec);
+        document.getElementById("rtCustomMin").value = "";
         document.getElementById("rtCustomSec").value = "";
+      } else {
+        startRestTimer(restDefaultSec);
       }
     }
 
     function adjustRestTimer(delta) {
       restTimeLeft = Math.max(0, restTimeLeft + delta);
+      if (!restTimerPaused) restEndTime = Date.now() + restTimeLeft * 1000;
       document.getElementById("rtDisplay").textContent = formatTimer(restTimeLeft);
     }
 
     function togglePauseRestTimer() {
       restTimerPaused = !restTimerPaused;
-      document.getElementById("rtPauseBtn").textContent = restTimerPaused ? "Resume" : "Pause";
+      if (!restTimerPaused) restEndTime = Date.now() + restTimeLeft * 1000;
+      document.getElementById("rtPauseBtn").textContent = restTimerPaused ? "Start" : "Pause";
+    }
+
+    function stopTimerOnly() {
+      stopAlarmLoop();
+      clearInterval(restTimerInterval);
+      restEndTime = 0;
+      restTimerPaused = true;
+      restTimeLeft = restDefaultSec;
+      document.getElementById("rtDisplay").textContent = formatTimer(restDefaultSec);
+      document.getElementById("rtPauseBtn").textContent = "Start";
     }
 
     function closeRestTimer() {
       stopAlarmLoop();
       clearInterval(restTimerInterval);
+      restEndTime = 0;
       var bar = document.getElementById("restTimerBar");
       if (bar) bar.classList.add("hidden");
     }
@@ -2344,7 +2414,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
-        navigator.serviceWorker.register("sw.js?v=56").catch(function(err) {
+        navigator.serviceWorker.register("sw.js?v=58").catch(function(err) {
           console.log("SW register failed:", err);
         });
       });
