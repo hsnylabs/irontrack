@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=60" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=60" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=60" />
-  <link rel="stylesheet" href="style.css?v=60" />
+  <link rel="manifest" href="manifest.json?v=61" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=61" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=61" />
+  <link rel="stylesheet" href="style.css?v=61" />
   <!-- Chart.js for Strength Progress Graph -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
@@ -228,36 +228,6 @@
       border-radius: 6px;
       margin-left: 8px;
       white-space: nowrap;
-    }
-
-    /* === PLATE CALCULATOR PILLS === */
-    .plate-btn-mini {
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      color: #93c5fd;
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-      margin-left: 6px;
-    }
-    .plate-btn-mini:active { transform: scale(0.95); }
-    .plate-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-      margin: 12px 0;
-    }
-    .plate-chip {
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: #1f2937;
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      color: #f4f4f5;
     }
 
     /* === STREAK PILL === */
@@ -480,26 +450,11 @@
     <span class="pill" style="flex-shrink:0;">View</span>
   </div>
 
-  <!-- PLATE CALCULATOR MODAL -->
-  <div id="plateModal" class="welcome-overlay hidden" style="z-index:985;" onclick="if(event.target===this) closePlateCalc()">
-    <div class="welcome-box flash-box" style="max-width:340px;">
-      <h2 style="margin-bottom:4px;">Plate <span>Calculator</span></h2>
-      <p style="font-size:0.78rem; color:#9ca3af; margin:0 0 12px;">Per side (assuming 20 kg Olympic bar)</p>
-      <div class="field" style="text-align:left; margin-bottom:10px;">
-        <label for="plateWeightInput">Target Weight (kg)</label>
-        <input type="number" id="plateWeightInput" min="20" step="2.5" placeholder="80" oninput="calcPlates()" />
-      </div>
-      <div id="plateResult" class="plate-pills"></div>
-      <p id="plateRemainder" style="font-size:0.72rem; color:#9ca3af; margin:0 0 14px;"></p>
-      <button type="button" class="btn-primary" style="width:100%;" onclick="closePlateCalc()">Done</button>
-    </div>
-  </div>
-
   <!-- INSTALL GATE (OPTIONAL) -->
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
     <div class="welcome-box flash-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=60" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=61" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Optional Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -593,7 +548,7 @@
         </div>
         <div class="guide-item">
           <div class="guide-item-head"><span>Workout</span></div>
-          Log exercises, tap <em>Last Time</em> to auto-fill, use the <em>Plate Calculator</em> & auto <em>Rest Timer</em>.
+          Log exercises, tap <em>Last Time</em> to auto-fill, and use the auto <em>Rest Timer</em>.
         </div>
         <div class="guide-item">
           <div class="guide-item-head"><span>Friends</span></div>
@@ -976,10 +931,7 @@
             </div>
             <div class="field-row">
               <div class="field">
-                <label for="weight">
-                  Weight (kg)
-                  <button type="button" class="plate-btn-mini" onclick="openPlateCalc()">Plates</button>
-                </label>
+                <label for="weight">Weight (kg)</label>
                 <input type="number" id="weight" min="0" step="0.5" placeholder="60" required />
               </div>
               <div class="field">
@@ -1191,7 +1143,7 @@
           <div class="about-body">
             <span class="about-kicker">Guide</span>
             <h2>Quick start</h2>
-            <p>Log sets, tap Last Time to auto-fill, tap PRs for progress charts, and use the Plate Calculator anytime.</p>
+            <p>Log sets, tap Last Time to auto-fill, and tap PRs to view your strength progress chart.</p>
           </div>
         </article>
       </main>
@@ -1308,7 +1260,6 @@
           osc.connect(gain); gain.connect(ctx.destination);
           osc.start(now); osc.stop(now + 0.17);
         } else {
-          // Soft subtle click
           osc.type = "sine";
           osc.frequency.setValueAtTime(620, now);
           osc.frequency.exponentialRampToValueAtTime(340, now + 0.035);
@@ -1336,7 +1287,6 @@
       }
     }
 
-    // Global gentle click sound for interactive buttons
     document.addEventListener("click", function(e) {
       var btn = e.target.closest("button, .muscle-part, .last-time-hint");
       if (!btn) return;
@@ -1353,41 +1303,6 @@
       toast.classList.remove("hidden");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function() { toast.classList.add("hidden"); }, 5000);
-    }
-
-    // === PLATE CALCULATOR ===
-    function openPlateCalc() {
-      var currentW = Number(document.getElementById("weight").value) || 80;
-      document.getElementById("plateWeightInput").value = currentW;
-      calcPlates();
-      document.getElementById("plateModal").classList.remove("hidden");
-    }
-    function closePlateCalc() {
-      document.getElementById("plateModal").classList.add("hidden");
-    }
-    function calcPlates() {
-      var target = Number(document.getElementById("plateWeightInput").value) || 20;
-      var bar = 20;
-      var resEl = document.getElementById("plateResult");
-      var remEl = document.getElementById("plateRemainder");
-      if (target <= bar) {
-        resEl.innerHTML = '<span class="plate-chip">Empty Bar (20 kg)</span>';
-        remEl.textContent = "";
-        return;
-      }
-      var perSide = (target - bar) / 2;
-      var plates = [25, 20, 15, 10, 5, 2.5, 1.25];
-      var chosen = [];
-      plates.forEach(function(p) {
-        while (perSide >= p - 0.001) {
-          chosen.push(p);
-          perSide -= p;
-        }
-      });
-      resEl.innerHTML = chosen.length
-        ? chosen.map(function(p) { return '<span class="plate-chip">' + p + ' kg</span>'; }).join("")
-        : '<span class="plate-chip">No plates needed</span>';
-      remEl.textContent = perSide > 0.1 ? "Remainder per side: " + perSide.toFixed(2) + " kg" : "Exact weight achieved!";
     }
 
     // === STRENGTH PROGRESS CHART ===
@@ -2039,7 +1954,7 @@
       var title = "IRONTRACK — Rest Complete";
       var options = {
         body: "Masa rehat tamat! Sedia untuk set seterusnya.",
-        icon: "gemini-svg%203%20(1).png?v=60",
+        icon: "gemini-svg%203%20(1).png?v=61",
         tag: "irontrack-rest-timer",
         renotify: true
       };
@@ -2606,7 +2521,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
-        navigator.serviceWorker.register("sw.js?v=60").catch(function(err) {
+        navigator.serviceWorker.register("sw.js?v=61").catch(function(err) {
           console.log("SW register failed:", err);
         });
       });
