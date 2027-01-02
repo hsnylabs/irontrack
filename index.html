@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IRONTRACK</title>
-  <link rel="manifest" href="manifest.json?v=58" />
-  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=58" />
-  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=58" />
-  <link rel="stylesheet" href="style.css?v=58" />
+  <link rel="manifest" href="manifest.json?v=59" />
+  <link rel="icon" type="image/png" href="gemini-svg%203%20(1).png?v=59" />
+  <link rel="apple-touch-icon" href="gemini-svg%203%20(1).png?v=59" />
+  <link rel="stylesheet" href="style.css?v=59" />
 
   <style>
     :root {
@@ -491,7 +491,7 @@
   <div id="installGate" class="welcome-overlay hidden" style="z-index:999; background:rgba(10,10,12,0.98);">
     <div class="welcome-box flash-box" style="text-align:left; padding:26px 20px; max-width:380px;">
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-        <img src="gemini-svg%203%20(1).png?v=58" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
+        <img src="gemini-svg%203%20(1).png?v=59" alt="IRONTRACK Logo" style="width:44px; height:44px; border-radius:10px; flex-shrink:0; object-fit:cover;" />
         <div>
           <span class="welcome-badge" style="margin-bottom:4px; display:inline-block;">Optional Step</span>
           <h2 style="font-size:1.15rem; margin:0;">Install <span>IRONTRACK</span></h2>
@@ -1833,7 +1833,16 @@
         if (!sharedAudioCtx) {
           sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
-        if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
+        if (sharedAudioCtx.state === "suspended") {
+          sharedAudioCtx.resume();
+        }
+        var osc = sharedAudioCtx.createOscillator();
+        var gain = sharedAudioCtx.createGain();
+        gain.gain.value = 0.001;
+        osc.connect(gain);
+        gain.connect(sharedAudioCtx.destination);
+        osc.start(0);
+        osc.stop(sharedAudioCtx.currentTime + 0.01);
       } catch (e) {}
     }
 
@@ -1848,7 +1857,7 @@
       var title = "IRONTRACK — Rest Complete";
       var options = {
         body: "Masa rehat tamat! Sedia untuk set seterusnya.",
-        icon: "gemini-svg%203%20(1).png?v=58",
+        icon: "gemini-svg%203%20(1).png?v=59",
         tag: "irontrack-rest-timer",
         renotify: true
       };
@@ -1868,26 +1877,27 @@
         unlockAudio();
         var ctx = sharedAudioCtx;
         if (!ctx) return;
+        var now = ctx.currentTime;
         var notes = [
           { t: 0.00, f: 659.25, d: 0.55 },
           { t: 0.22, f: 987.77, d: 0.55 },
-          { t: 0.44, f: 1318.51, d: 0.75 }
+          { t: 0.44, f: 1318.51, d: 0.80 }
         ];
         notes.forEach(function(n) {
           var osc = ctx.createOscillator();
           var gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(n.f, ctx.currentTime + n.t);
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + n.t);
-          gain.gain.exponentialRampToValueAtTime(0.75, ctx.currentTime + n.t + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.t + n.d);
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(1.0, now + n.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + n.t);
-          osc.stop(ctx.currentTime + n.t + n.d + 0.05);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.05);
         });
       } catch (e) {}
-      if (navigator.vibrate) navigator.vibrate([220, 100, 220]);
+      if (navigator.vibrate) navigator.vibrate([300, 120, 300]);
     }
 
     function startAlarmLoop() {
@@ -2414,7 +2424,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
-        navigator.serviceWorker.register("sw.js?v=58").catch(function(err) {
+        navigator.serviceWorker.register("sw.js?v=59").catch(function(err) {
           console.log("SW register failed:", err);
         });
       });
